@@ -136,13 +136,27 @@ export default function AdminDashboard() {
     e.preventDefault();
     if (!noticeTitle.trim() || !noticeMessage.trim()) return;
 
-    const { error } = await supabase.from("announcements").insert({
-      title: noticeTitle.trim(),
-      message: noticeMessage.trim(),
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+
+    const res = await fetch("/api/notices/create", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session?.access_token}`,
+      },
+      body: JSON.stringify({
+        title: noticeTitle.trim(),
+        message: noticeMessage.trim(),
+        department: "All",
+      }),
     });
 
-    if (error) {
-      alert("Could not publish notice: " + error.message);
+    const result = await res.json();
+
+    if (!res.ok) {
+      alert(`Error (${res.status}): ${result.error}`);
     } else {
       setNoticeTitle("");
       setNoticeMessage("");
