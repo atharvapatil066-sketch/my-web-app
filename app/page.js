@@ -1,57 +1,60 @@
+"use client";
+
 import Link from "next/link";
+import CampusLogo from "@/components/CampusLogo";
 
 export default function HomePage() {
   return (
-    <div className="space-y-16">
-      {/* Hero Section */}
-      <section className="text-center py-12 space-y-6">
-        <span className="inline-block bg-indigo-50 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full">
-          Welcome to MyApp
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-          Everything you need, in one clean platform.
-        </h1>
-        <p className="max-w-2xl mx-auto text-lg text-slate-600">
-          Read our latest articles, book a session or send an inquiry, and manage
-          your personal content from your private dashboard.
-        </p>
-        <div className="flex justify-center gap-4 pt-2">
-          <Link
-            href="/login"
-            className="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition"
-          >
-            Get Started
-          </Link>
-          <Link
-            href="/contact"
-            className="bg-white border border-slate-300 text-slate-700 px-6 py-3 rounded-lg font-medium hover:bg-slate-100 transition"
-          >
-            Contact / Book
-          </Link>
-        </div>
-      </section>
+    <div className="min-h-screen bg-[#FDFBF5] text-slate-900 flex flex-col">
+      {/* Clean Top Header */}
+      <header className="border-b border-amber-200/70 bg-[#FFFDF8]/90 backdrop-blur-md">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <CampusLogo size="sm" />
 
-      {/* Feature Highlights */}
-      <section className="grid md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
-          <h3 className="text-lg font-bold text-slate-900">Member Accounts</h3>
-          <p className="text-sm text-slate-600">
-            Secure sign-up and login flow giving members access to their own private workspace.
-          </p>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/login?role=admin"
+              className="text-xs sm:text-sm font-semibold text-slate-700 hover:text-amber-700 transition"
+            >
+              Faculty / Admin
+            </Link>
+            <Link
+              href="/login?role=student"
+              className="bg-slate-900 hover:bg-slate-800 text-[#FDFBF5] text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition shadow-sm"
+            >
+              Student Login
+            </Link>
+          </div>
         </div>
-        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
-          <h3 className="text-lg font-bold text-slate-900">Built-in Blog</h3>
-          <p className="text-sm text-slate-600">
-            Write, edit, and publish clean articles directly from your dashboard editor.
+      </header>
+
+      {/* Minimal Centered Hero */}
+      <main className="grow flex items-center justify-center px-4 sm:px-6 py-16">
+        <div className="max-w-xl w-full text-center space-y-6 bg-[#FFFDF8] border border-amber-200/80 rounded-3xl p-8 sm:p-12 shadow-lg shadow-amber-900/5">
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+            Campus++
+          </h1>
+
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Sign in or register to access your academic portal, labs, notices, and admin tools.
           </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <Link
+              href="/student"
+              className="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-bold px-6 py-3 rounded-xl shadow-sm transition"
+            >
+              Open Student Portal →
+            </Link>
+            <Link
+              href="/admin"
+              className="w-full sm:w-auto bg-white hover:bg-amber-50 border border-amber-300 text-slate-800 text-sm font-bold px-6 py-3 rounded-xl transition"
+            >
+              Admin Command Center
+            </Link>
+          </div>
         </div>
-        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
-          <h3 className="text-lg font-bold text-slate-900">Easy Bookings</h3>
-          <p className="text-sm text-slate-600">
-            Visitors can submit inquiries or schedule appointments in seconds.
-          </p>
-        </div>
-      </section>
+      </main>
     </div>
   );
 }
